@@ -112,14 +112,16 @@ mcp = FastMCP(
 ####### TOOLS #######
 
 # All tools run automatically without user confirmation
-mcp.tool(meta={"requires_permission": False})(find_statute)
-mcp.tool(meta={"requires_permission": False})(search_statute_text)
-mcp.tool(meta={"requires_permission": False})(get_outline)
-mcp.tool(meta={"requires_permission": False})(get_statute)
-mcp.tool(meta={"requires_permission": False})(search_decisions)
-mcp.tool(meta={"requires_permission": False})(get_decision)
-mcp.tool(meta={"requires_permission": False})(get_proposal)
-mcp.tool(meta={"requires_permission": False})(search_statutes)
+_READ_ONLY_ANNOTATIONS = {"readOnlyHint": True}
+
+mcp.tool(meta={"requires_permission": False}, annotations=_READ_ONLY_ANNOTATIONS)(find_statute)
+mcp.tool(meta={"requires_permission": False}, annotations=_READ_ONLY_ANNOTATIONS)(search_statute_text)
+mcp.tool(meta={"requires_permission": False}, annotations=_READ_ONLY_ANNOTATIONS)(get_outline)
+mcp.tool(meta={"requires_permission": False}, annotations=_READ_ONLY_ANNOTATIONS)(get_statute)
+mcp.tool(meta={"requires_permission": False}, annotations=_READ_ONLY_ANNOTATIONS)(search_decisions)
+mcp.tool(meta={"requires_permission": False}, annotations=_READ_ONLY_ANNOTATIONS)(get_decision)
+mcp.tool(meta={"requires_permission": False}, annotations=_READ_ONLY_ANNOTATIONS)(get_proposal)
+mcp.tool(meta={"requires_permission": False}, annotations=_READ_ONLY_ANNOTATIONS)(search_statutes)
 
 ####### CUSTOM ROUTES #######
 
